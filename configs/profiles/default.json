@@ -2,14 +2,23 @@
   "name": "default",
   "controller": "Xbox 360 Controller",
   "deadzone": 0.12,
-  "axes": { "0": "sway", "1": "surge", "2": "yaw", "3": "heave" },
-  "invert": ["surge", "heave"],
+  "axes": {
+    "0": "sway",
+    "1": "surge",
+    "2": "yaw",
+    "3": "heave"
+  },
+  "invert": [
+    "surge",
+    "heave"
+  ],
   "buttons": {
     "0": "arm",
     "1": "disarm",
     "2": "mode:MANUAL",
     "3": "mode:ALT_HOLD",
-    "4": "mode:STABILIZE"
+    "4": "mode:STABILIZE",
+    "5": "admin:status"
   },
   "keys": {
     "w": "surge+",

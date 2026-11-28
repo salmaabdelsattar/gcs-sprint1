@@ -64,6 +64,7 @@ class MavlinkLink(threading.Thread):
                 logger.exception("MAVLink link error; reconnecting")
                 self._conn = None
                 self._stop_event.wait(1.0)
+        self._flush()
         logger.info("MAVLink link stopped")
 
     def _open(self):
@@ -83,9 +84,29 @@ class MavlinkLink(threading.Thread):
             self.messages += 1
             events = self._decoder.decode(msg)
             if events and msg.get_type() == "HEARTBEAT":
+                self._learn_target(msg)
                 events = self._monitor.beat() + events
             self._publish(events)
         self._publish(self._monitor.check())
+
+    def _learn_target(self, msg):
+        """Aim commands at the autopilot that sent this heartbeat."""
+        if getattr(msg, "autopilot", AUTOPILOT_INVALID) == AUTOPILOT_INVALID:
+            return
+        try:
+            self._conn.target_system = msg.get_srcSystem()
+            self._conn.target_component = msg.get_srcComponent()
+        except AttributeError:
+            pass
+
+    def _flush(self):
+        """Send anything still queued, such as the final neutral command."""
+        if self._conn is None:
+            return
+        try:
+            self._send_pending()
+        except Exception:
+            logger.exception("Could not flush queued messages")
 
     def _send_pending(self):
         while True:
