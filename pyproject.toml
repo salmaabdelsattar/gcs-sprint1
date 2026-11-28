@@ -3,7 +3,7 @@ name = "gcs"
 version = "0.1.0"
 description = "Ground Control Station - Phase 1 headless skeleton"
 requires-python = ">=3.10"
-dependencies = ["pygame-ce"]
+dependencies = ["pygame-ce", "pymavlink"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
