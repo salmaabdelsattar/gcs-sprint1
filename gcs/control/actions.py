@@ -10,6 +10,8 @@ def parse_action(value):
         return "action.disarm", {}
     if isinstance(value, str) and value.startswith("mode:"):
         return "action.set_mode", {"mode": value.split(":", 1)[1].strip().upper()}
+    if value == "admin:status":
+        return "admin.request", {"command": "status"}
     return None
 
 
