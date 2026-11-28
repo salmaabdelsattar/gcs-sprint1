@@ -23,7 +23,16 @@ DEFAULT_SETTINGS = {
     "admin": {
         "host": "127.0.0.1",
         "port": 9100,
+        "token": "change-me",
+        "dry_run": True,
+        "timeout_s": 5.0,
         "services": ["bridge", "camera_streamer"],
+        "commands": {
+            "power_off": ["sudo", "shutdown", "-h", "now"],
+            "reboot": ["sudo", "shutdown", "-r", "now"],
+            "service_status": ["systemctl", "is-active", "{service}"],
+            "service_restart": ["sudo", "systemctl", "restart", "{service}"],
+        },
     },
 }
 
